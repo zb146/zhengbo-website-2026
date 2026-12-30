@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人介绍｜郑博的个人网站</title>
+  <meta name="description" content="郑博的本科学习经历、收获与下一步学习计划。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <p class="site-title">郑博的个人网站<span>昆明理工大学 · 机械设计制造及其自动化 · 机械255班</span></p>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html" aria-current="page">个人介绍</a></li>
+          <li><a href="projects.html">项目作品</a></li>
+          <li><a href="contact.html">联系方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>个人介绍与学习经历</h1>
+
+    <p class="lead">我是机械255班的郑博，学号 202510302538。下面两段是我本科阶段最有代表性的学习经历，
+    一段来自专业基础课，一段来自 Python 程序设计课程。</p>
+
+    <h2>学习经历</h2>
+    <ol class="timeline">
+      <li class="timeline__item">
+        <span class="timeline__time">2025 年 9 月 — 2026 年 6 月　大一学年</span>
+        <h3 class="timeline__title">从"能看懂图纸"到"能自己画出来"</h3>
+        <p>大一上学期第一次上工程制图课时，我看一张零件图要花很久，
+        常常分不清哪条线是可见轮廓、哪条是虚线。
+        老师要求我们把同一张图用 CAD 再画一遍，
+        画完才发现：看不懂的原因不是线条太多，而是我没有先想清楚这个零件的三视图是怎么投影出来的。</p>
+        <p>之后我换了一个办法：先在草稿纸上画一个最简单的立体草图，
+        再往三视图里"投影"，最后才去 CAD 里描。
+        一个学期下来，我看图的速度明显变快，
+        也养成了动手之前先在脑子里把结构想清楚的习惯。</p>
+        <p class="muted">收获：学会把"看不懂"拆成"哪一步没想清楚"，而不是笼统地多练几遍。</p>
+      </li>
+
+      <li class="timeline__item">
+        <span class="timeline__time">2026 年 9 月 — 2026 年 12 月　大二上学期</span>
+        <h3 class="timeline__title">Python 程序设计：从语法到"能验证结果"</h3>
+        <p>这学期我完成了四项课程实验，难度是递进的：
+        用 turtle 画五星红旗并比较缩放、用分支和循环判断成绩等级、
+        用函数算购物小票、用列表集合字典统计词频并画词云。
+        前三项我很快就写出来了，第四项却卡了整整一个晚上。</p>
+        <p>卡住的原因是词云图里的汉字全显示成方框。
+        一开始我以为是 jieba 分词出了问题，把分词结果打印出来看，中文都是对的；
+        这才想到是绘图用的字体里没有中文字形。
+        配套函数 show_result 里有一行提示"中文字体路径"，直接按回车就会用微软雅黑，
+        加上字体之后方框全部消失，汉字清晰可辨。</p>
+        <p class="muted">收获：遇到问题先分清"数据错了"还是"显示错了"，再看中间结果定位。</p>
+      </li>
+    </ol>
+
+    <h2>我现在的做法</h2>
+    <ul>
+      <li>写程序前先写清楚输入是什么、按什么规则算、最后输出什么，再动手写代码。</li>
+      <li>得到结果后一定手算一遍核对，比如词频统计会把各项次数相加，和记录总数比对。</li>
+      <li>改完代码重新运行一遍，确认改动只影响我想改的地方。</li>
+    </ul>
+
+    <h2>下一步学习计划</h2>
+    <ol>
+      <li><strong>把 Python 用到专业上</strong>：下学期打算用 Python 处理实验数据，
+      比如把拉伸试验的载荷—位移数据读进来画应力—应变曲线，
+      替代现在手算加 Excel 的做法。</li>
+      <li><strong>补上三维建模</strong>：机械原理和机械设计会用到三维软件，
+      我想在课余先把基本建模和装配练熟，避免像大一制图那样临时抱佛脚。</li>
+      <li><strong>把这个网站继续做下去</strong>：把后面学到的内容和作品补进来，
+      让它成为一份可以长期维护的学习记录，而不是只交一次作业。</li>
+    </ol>
+
+    <p>如果你想看我这学期最满意的一份作业，可以去看
+    <a href="projects.html">项目作品</a>页的代表作。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>郑博 · 昆明理工大学信息工程与自动化学院 · 机械255班 · 学号 202510302538</p>
+      <p>本站为《Python程序设计》期末大作业作品，内容为本人真实学习经历与课程成果。</p>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

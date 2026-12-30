@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目作品｜郑博的个人网站</title>
+  <meta name="description" content="郑博的代表作：政策文本词频统计与词云图，以及四项 Python 课程实验的实际运行结果与原理说明。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <p class="site-title">郑博的个人网站<span>昆明理工大学 · 机械设计制造及其自动化 · 机械255班</span></p>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="about.html">个人介绍</a></li>
+          <li><a href="projects.html" aria-current="page">项目作品</a></li>
+          <li><a href="contact.html">联系方式</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>项目作品</h1>
+
+    <p class="lead">本页分两部分：先是我的代表作，再是这学期四项课程实验的实际运行结果。
+    每一项都写明任务、关键代码、两组输入和结果，源码放在提交包的 experiments/ 目录里可以复核。</p>
+
+    <h2>代表作</h2>
+
+    <article class="work">
+      <h3 class="work__head">政策文本词频统计与词云图</h3>
+      <p class="work__meta">
+        <span class="tag">课程实验</span>类型：Python 程序设计 · 组合数据类型 · 个人独立完成
+      </p>
+
+      <div class="work__grid">
+        <div class="work__text">
+          <dl class="facts">
+            <dt>任务与目标</dt>
+            <dd>老师要求从中国政府网获取授课当年的中央一号文件正文，
+            保存成文本文件，再用列表、集合和字典统计词频、画出词云。
+            我给自己定的目标是：不只把图交上去，还要能说明统计结果是怎么来的、对不对得上。</dd>
+
+            <dt>完成方法</dt>
+            <dd>分四步做。
+            第一步用教师提供的 read_words 读入文本并分词，得到词列表 words；
+            第二步用 len(words) 和 len(set(words)) 分别求记录总数和不同词数；
+            第三步建空字典 counts，逐个取出词，第一次出现记为 1，再次出现就加 1；
+            第四步调用 show_result 显示高频词并画出词云。</dd>
+
+            <dt>一次改进</dt>
+            <dd>第一次画出来的词云里汉字全是方框。
+            我先把分词结果打印出来看，中文都对，说明数据没问题，问题出在绘图用的字体。
+            配套函数里有一行提示"中文字体路径"，直接按回车会改用微软雅黑，
+            重新运行后方框全部消失。这一步让我明白要先分清"数据错了"还是"显示错了"。</dd>
+
+            <dt>本人贡献</dt>
+            <dd>词频统计的循环和字典逻辑是我自己写的；
+            政策文本是我从中国政府网抓取并整理成 policy.txt 的；
+            两次运行的记录、词云图和手算核对过程也都是我完成的。
+            教师提供的 text_tools.py 只调用未修改。</dd>
+
+            <dt>实际成果</dt>
+            <dd>两次运行都得到可复核的结果：sports.txt 记录总数 6、不同项目数 3；
+            policy.txt 记录总数 2971、不同词数 1265，
+            出现次数最多的三个词是农村 66 次、乡村 49 次、农业 46 次。
+            我把三项次数相加与记录总数比对，确认没有漏算或多算。</dd>
+          </dl>
+        </div>
+
+        <div class="work__media">
+          <figure>
+            <img src="assets/wordcloud-policy.png" alt="policy.txt 的词云图，农村、乡村、农业、推进、建设等词较大，汉字清晰可辨" width="900" height="500">
+            <figcaption>图 1　政策文本词云（policy.png）。词越大表示出现次数越多。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/console-policy.png" alt="运行 lab4.py 读取 policy.txt 的控制台输出，记录总数 2971，不同词数 1265" width="478" height="556">
+            <figcaption>图 2　读取 policy.txt 时的控制台输出。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <h3>两组输入的对照</h3>
+      <p>同一段程序只换了一个文件名，两次结果差别很大。
+      用运动记录样例时，文本短、词少，词云里只有三个词；
+      换成政策正文后词数多出几百倍，词云变得密集。
+      这说明把文件名存进变量 name，程序就能处理不同的文本，不用改任何逻辑。</p>
+
+      <div class="compare">
+        <figure>
+          <img src="assets/wordcloud-sports.png" alt="sports.txt 的词云图，只有跑步、篮球、游泳三个词" width="900" height="500">
+          <figcaption>图 3　sports.txt：记录总数 6、不同项目数 3。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/console-sports.png" alt="运行 lab4.py 读取 sports.txt 的控制台输出，记录总数 6，不同词数 3" width="478" height="332">
+          <figcaption>图 4　读取 sports.txt 时的控制台输出。</figcaption>
+        </figure>
+      </div>
+
+      <h3>材料来源</h3>
+      <p class="muted">政策文本为《中共中央 国务院关于锚定农业农村现代化 扎实推进乡村全面振兴的意见》，
+      发文日期 2026 年 1 月 3 日，取自中国政府网
+      <a href="https://www.gov.cn/zhengce/202602/content_7056930.htm" target="_blank" rel="noopener">www.gov.cn</a>，
+      以 UTF-8 编码保存。词云图和运行截图由本人程序实际运行生成。</p>
+    </article>
+
+    <h2>Python 课程实验</h2>
+
+    <p>下面四项是我这学期完成的课程实验，按难度递进排列。
+    每项都给出任务、关键代码、本人实际运行的结果，以及源码在提交包里的位置。
+    截图都是我在自己电脑上运行程序时保存的，没有使用别人的结果。</p>
+
+    <article class="lab">
+      <h3 class="lab__head">实验一　基本语法元素：turtle 绘制五星红旗并比较缩放</h3>
+      <p class="lab__meta"><span class="tag">基本语法元素</span>源码：experiments/lab1/lab1.py、experiments/lab1/stars.py</p>
+
+      <p><strong>任务。</strong>旗面按 30 格宽、20 格高计算，输入每格像素数 u，
+      用 turtle 画出矩形旗面并填充红色，再调用配套函数 draw_stars(u) 画五颗星，
+      同时输出旗面的宽、高和面积。</p>
+
+      <p><strong>关键代码。</strong>旗面的四条边都写成"格数 × u"，只有 u 一个量在变：</p>
+      <pre class="code"><code>u = int(input("请输入每格像素数 u（10～20 的整数）："))
+width = 30 * u
+height = 20 * u
+for i, side in enumerate((width, height, width, height)):
+    t.forward(side)
+    if i &lt; 3:
+        t.right(90)</code></pre>
+
+      <p><strong>运行结果。</strong>两次运行分别输入 u = 10 和 u = 20：
+      u = 10 时宽 300 像素、高 200 像素、面积 60000 像素²；
+      u = 20 时宽 600 像素、高 400 像素、面积 240000 像素²。</p>
+
+      <div class="compare">
+        <figure>
+          <img src="assets/lab1-flag-u10.png" alt="u 等于 10 时画出的五星红旗，旗面在窗口中较小" width="1086" height="839">
+          <figcaption>图 5　u = 10 时的绘制结果。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lab1-flag-u20.png" alt="u 等于 20 时画出的五星红旗，旗面在窗口中约放大一倍" width="1086" height="839">
+          <figcaption>图 6　u = 20 时的绘制结果。</figcaption>
+        </figure>
+      </div>
+
+      <div class="compare">
+        <figure>
+          <img src="assets/lab1-console-u10.png" alt="输入 u 等于 10 时的控制台输出：宽 300 像素、高 200 像素、面积 60000 像素平方" width="445" height="204">
+          <figcaption>图 7　u = 10 时的控制台输出。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lab1-console-u20.png" alt="输入 u 等于 20 时的控制台输出：宽 600 像素、高 400 像素、面积 240000 像素平方" width="445" height="204">
+          <figcaption>图 8　u = 20 时的控制台输出。</figcaption>
+        </figure>
+      </div>
+
+      <p><strong>步长如何影响图形。</strong>u 是 turtle 前进的步长。
+      旗面宽 30u、高 20u，u 从 10 变成 20，宽和高都变成原来的 2 倍，
+      面积等于宽乘高，所以变成 2 × 2 = 4 倍，60000 × 4 正好是 240000。
+      五颗星的位置在配套函数里写成 -10*u、5*u 这类形式，也按 u 等比放大，
+      因此图形形状和比例不变，只是整体变大。</p>
+    </article>
+
+    <article class="lab">
+      <h3 class="lab__head">实验二　分支与循环：成绩分级与及格人数统计</h3>
+      <p class="lab__meta"><span class="tag">分支与循环</span>源码：experiments/lab2/lab2.py</p>
+
+      <p><strong>任务。</strong>用 for 循环连续输入 5 名同学的成绩，
+      用 if、elif、else 判断等级（90 分及以上优秀，60 分及以上及格，其余不及格），
+      同时累加总分、统计及格人数，最后输出总分、平均分和及格人数。</p>
+
+      <p><strong>关键代码。</strong>分支按顺序判断，谁先满足就走谁；累加和计数放在循环体内，
+      所以循环前必须把 total 和 passed 清零：</p>
+      <pre class="code"><code>total = 0
+passed = 0
+for i in range(1, 6):
+    score = int(input("请输入第" + str(i) + "名同学的成绩："))
+    if score &gt;= 90:
+        level = "优秀"
+    elif score &gt;= 60:
+        level = "及格"
+    else:
+        level = "不及格"
+    total = total + score
+    if score &gt;= 60:
+        passed = passed + 1</code></pre>
+
+      <p><strong>运行结果。</strong>第一组输入 59、60、75、89、90，
+      等级依次为不及格、及格、及格、及格、优秀，总分 373 分，平均分 74.6 分，及格 4 人。
+      第二组输入 60、60、60、60、60，五人全部及格，总分 300 分，平均分 60.0 分，及格 5 人。</p>
+
+      <div class="compare">
+        <figure>
+          <img src="assets/lab2-console-run1.png" alt="实验二第一次运行的控制台输出，输入 59、60、75、89、90，总分 373 分，及格 4 人" width="418" height="492">
+          <figcaption>图 9　第一组输入 59、60、75、89、90 的输出。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lab2-console-run2.png" alt="实验二第二次运行的控制台输出，五次输入都是 60，总分 300 分，及格 5 人" width="398" height="492">
+          <figcaption>图 10　第二组输入五个 60 的输出。</figcaption>
+        </figure>
+      </div>
+
+      <p><strong>为什么走到这个分支。</strong>这组输入正好压在两条边界上。
+      59 分不满足 score &gt;= 90 也不满足 score &gt;= 60，只能走 else，判为不及格；
+      60 分满足 score &gt;= 60，走 elif，判为及格——说明及格线是"大于等于 60"，59 差一分就不及格。
+      89 分同样走 elif，而 90 分先满足 score &gt;= 90，直接走第一个分支判为优秀，
+      说明条件是从上往下依次判断的，前面的条件成立就不会再往下看。</p>
+    </article>
+
+    <article class="lab">
+      <h3 class="lab__head">实验三　函数和代码复用：文具购物与满减结算</h3>
+      <p class="lab__meta"><span class="tag">函数和代码复用</span>源码：experiments/lab3/lab3.py</p>
+
+      <p><strong>任务。</strong>定义求小计的函数 subtotal(price, quantity) 和满减函数 pay(total)，
+      输入购买笔和本子的数量（笔每支 2 元，本子每本 5 元），
+      算出原价和实付金额并打印小票。一单满 20 元减 2 元，只减一次。</p>
+
+      <p><strong>关键代码。</strong>两个函数各自只做一件事，参数不同返回值就不同：</p>
+      <pre class="code"><code>def subtotal(price, quantity):
+    return price * quantity
+
+def pay(total):
+    if total &gt;= 20:
+        return total - 2
+    return total
+
+pen_total = subtotal(2, pens)
+book_total = subtotal(5, books)</code></pre>
+
+      <p><strong>同一函数的两次调用。</strong>subtotal 被调用两次，
+      第一次传单价 2 和笔的数量，第二次传单价 5 和本子的数量。
+      函数本身没有改，只因为传入的 price 不同，返回的小计就不同。
+      我还加了一句自检 subtotal(2, 3)，返回值 6，符合 2 × 3。</p>
+
+      <p><strong>运行结果。</strong>第一组输入笔 2 支、本子 3 本，
+      小计分别为 4 元和 15 元，原价 19 元，未满 20 元不减免，实付 19 元。
+      第二组输入笔 5 支、本子 2 本，小计分别为 10 元和 10 元，原价 20 元，
+      正好达到满减条件，实付 18 元。</p>
+
+      <div class="compare">
+        <figure>
+          <img src="assets/lab3-console-run1.png" alt="实验三第一次运行的控制台输出，笔 2 支本子 3 本，原价 19 元，实付 19 元" width="336" height="300">
+          <figcaption>图 11　第一组输入笔 2、本子 3，原价 19 元未减免。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/lab3-console-run2.png" alt="实验三第二次运行的控制台输出，笔 5 支本子 2 本，原价 20 元，实付 18 元" width="336" height="300">
+          <figcaption>图 12　第二组输入笔 5、本子 2，原价 20 元减 2 元。</figcaption>
+        </figure>
+      </div>
+
+      <p><strong>参数变化带来的结果差异。</strong>两组的差别只在购买数量上。
+      第一组原价 19 元，pay 里 total &gt;= 20 不成立，直接返回 19；
+      第二组原价正好 20 元，条件成立，返回 20 − 2 = 18。
+      同样两个函数，换一组参数就得到不同的小票，说明把计算封装成函数后，
+      改数据不用改逻辑。</p>
+    </article>
+
+    <article class="lab">
+      <h3 class="lab__head">实验四　组合数据类型：词频统计与词云绘制</h3>
+      <p class="lab__meta"><span class="tag">组合数据类型</span>源码：experiments/lab4/lab4.py、text_tools.py、sports.txt、policy.txt</p>
+
+      <p><strong>任务。</strong>读入文本并分词得到词列表，用 len(words) 求记录总数、
+      len(set(words)) 求不同词数，再用字典统计每个词出现的次数，最后画出词云。
+      这项实验就是上文的代表作，这里补充列表和字典里的样例数据，说明统计结果怎么得到。</p>
+
+      <p><strong>样例数据。</strong>sports.txt 只有一行：跑步 篮球 跑步 游泳 篮球 跑步。
+      读入后 words 列表是 ['跑步', '篮球', '跑步', '游泳', '篮球', '跑步']，
+      所以 len(words) = 6；转成集合后重复的词只留一个，得到 {'跑步', '篮球', '游泳'}，
+      所以 len(set(words)) = 3。</p>
+
+      <p><strong>关键代码。</strong>字典 counts 从空开始，词第一次出现时记为 1，
+      再次出现就加 1，循环结束后字典里就是每个词的次数：</p>
+      <pre class="code"><code>counts = {}
+for word in words:
+    if word in counts:
+        counts[word] = counts[word] + 1
+    else:
+        counts[word] = 1</code></pre>
+
+      <p><strong>运行结果。</strong>用 sports.txt 运行时记录总数 6、不同项目数 3，
+      字典结果是 {'跑步': 3, '篮球': 2, '游泳': 1}，三项相加 3 + 2 + 1 = 6，与记录总数一致。
+      换成 policy.txt 后记录总数 2971、不同词数 1265，
+      出现次数最多的是农村 66 次、乡村 49 次、农业 46 次。
+      词云图和完整控制台输出见图 1 至图 4。</p>
+    </article>
+
+    <h3 class="lab__head">综合展示：同一段程序的两组输入对比</h3>
+
+    <p>四项实验我都用同一段程序跑了两组输入。下面把差异最大的两组放在一起，
+    说明输入变化后结果为什么这样变。</p>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption>同一程序的两组输入与结果对比</caption>
+        <thead>
+          <tr>
+            <th scope="col">实验</th>
+            <th scope="col">第一组输入</th>
+            <th scope="col">第一组结果</th>
+            <th scope="col">第二组输入</th>
+            <th scope="col">第二组结果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">实验一</th>
+            <td data-label="第一组输入">u = 10</td>
+            <td data-label="第一组结果">宽 300、高 200、面积 60000</td>
+            <td data-label="第二组输入">u = 20</td>
+            <td data-label="第二组结果">宽 600、高 400、面积 240000</td>
+          </tr>
+          <tr>
+            <th scope="row">实验二</th>
+            <td data-label="第一组输入">59、60、75、89、90</td>
+            <td data-label="第一组结果">总分 373、及格 4 人</td>
+            <td data-label="第二组输入">60、60、60、60、60</td>
+            <td data-label="第二组结果">总分 300、及格 5 人</td>
+          </tr>
+          <tr>
+            <th scope="row">实验三</th>
+            <td data-label="第一组输入">笔 2、本子 3</td>
+            <td data-label="第一组结果">原价 19、实付 19</td>
+            <td data-label="第二组输入">笔 5、本子 2</td>
+            <td data-label="第二组结果">原价 20、实付 18</td>
+          </tr>
+          <tr>
+            <th scope="row">实验四</th>
+            <td data-label="第一组输入">sports.txt</td>
+            <td data-label="第一组结果">记录 6、不同词 3</td>
+            <td data-label="第二组输入">policy.txt</td>
+            <td data-label="第二组结果">记录 2971、不同词 1265</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>以实验一为例解释差异。</strong>两次运行只改了输入的 u，
+    程序一行没动。u 是每格像素数，也就是 turtle 前进的步长：
+    宽 = 30 × u、高 = 20 × u，u 从 10 变 20，宽高各变为 2 倍；
+    面积 = 宽 × 高，所以变为 2 × 2 = 4 倍，60000 × 4 = 240000，与实际输出一致。
+    五颗星的坐标同样写成若干倍 u，等比放大，所以旗面的形状和比例不变，只是整体放大了一倍。
+    这说明把变化的量单独放进一个变量，程序就能处理不同的输入，不用改逻辑。</p>
+
+    <p><strong>以实验四为例解释差异。</strong>两次运行只换了文件名 name。
+    sports.txt 只有 6 个词，词云里只有三个词；policy.txt 有 2971 个词，
+    不同词就有 1265 个，词云变得很密。
+    记录总数和不同词数相差越多，说明文本里重复用词越多；
+    同一个 counts 字典逻辑，对两份文本都能得到正确结果。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>郑博 · 昆明理工大学信息工程与自动化学院 · 机械255班 · 学号 202510302538</p>
+      <p>本站为《Python程序设计》期末大作业作品，内容为本人真实学习经历与课程成果。</p>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
