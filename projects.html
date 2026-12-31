@@ -6,13 +6,14 @@
   <title>项目作品｜郑博的个人网站</title>
   <meta name="description" content="郑博的代表作：政策文本词频统计与词云图，以及四项 Python 课程实验的实际运行结果与原理说明。">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
 
   <header class="site-header">
     <div class="site-header__inner">
-      <p class="site-title">郑博的个人网站<span>昆明理工大学 · 机械设计制造及其自动化 · 机械255班</span></p>
+      <p class="site-title">郑博的个人网站<span>昆明理工大学 · 机械工程 · 机械255班</span></p>
       <nav class="site-nav" aria-label="主导航">
         <ul>
           <li><a href="index.html">首页</a></li>
@@ -69,7 +70,8 @@
             <dd>两次运行都得到可复核的结果：sports.txt 记录总数 6、不同项目数 3；
             policy.txt 记录总数 2971、不同词数 1265，
             出现次数最多的三个词是农村 66 次、乡村 49 次、农业 46 次。
-            我把三项次数相加与记录总数比对，确认没有漏算或多算。</dd>
+            我用 sports.txt 把字典里各项次数相加：3 + 2 + 1 = 6，与记录总数一致，
+            确认计数循环没有漏算或多算；policy.txt 沿用同一套计数逻辑。</dd>
           </dl>
         </div>
 
@@ -290,7 +292,7 @@ for word in words:
 
     <h3 class="lab__head">综合展示：同一段程序的两组输入对比</h3>
 
-    <p>四项实验我都用同一段程序跑了两组输入。下面把差异最大的两组放在一起，
+    <p>每项实验都用同一段程序跑了两次，只改变输入。下面把每项实验在两组输入下的结果放在一起，
     说明输入变化后结果为什么这样变。</p>
 
     <div class="table-wrap">
@@ -348,13 +350,14 @@ for word in words:
     <p><strong>以实验四为例解释差异。</strong>两次运行只换了文件名 name。
     sports.txt 只有 6 个词，词云里只有三个词；policy.txt 有 2971 个词，
     不同词就有 1265 个，词云变得很密。
-    记录总数和不同词数相差越多，说明文本里重复用词越多；
+    不同词数少于记录总数，说明文本里存在重复用词；不同词数占记录总数的比例越低，
+    通常说明重复用词越多；
     同一个 counts 字典逻辑，对两份文本都能得到正确结果。</p>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p>郑博 · 昆明理工大学信息工程与自动化学院 · 机械255班 · 学号 202510302538</p>
+      <p>郑博 · 昆明理工大学机电工程学院 · 机械255班 · 学号 202510302538</p>
       <p>本站为《Python程序设计》期末大作业作品，内容为本人真实学习经历与课程成果。</p>
     </div>
   </footer>
