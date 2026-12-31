@@ -2,9 +2,7 @@
 
    只有本脚本成功执行后才会给 html 加上 reveal-ready，
    因此脚本未加载或被禁用时，页面内容始终可见。
-
-   兜底：2 秒后把剩余元素全部显示，保证滚动很快跳过某一段、
-   或截图工具直接抓整页时，页面不会被截成空白。 */
+   不支持 IntersectionObserver 的旧浏览器直接显示全部内容。 */
 (function () {
   var selector = [
     "main > h1",
@@ -39,47 +37,52 @@
   });
 
   var pending = targets.slice();
+  var observer = null;
 
   function show(el, delay) {
-    el.style.transitionDelay = delay + "ms";
+    el.style.setProperty("--reveal-delay", delay + "ms");
     el.classList.add("is-visible");
   }
 
-  function revealInView() {
-    var limit = window.innerHeight * 0.92;
-    var shown = 0;
-    pending = pending.filter(function (el) {
-      if (el.getBoundingClientRect().top > limit) {
-        return true;
-      }
-      show(el, Math.min(shown, 5) * 90);
-      shown += 1;
-      return false;
+  function revealBatch(elements) {
+    elements.forEach(function (el, index) {
+      show(el, Math.min(index, 5) * 90);
     });
-    return pending.length === 0;
+    pending = pending.filter(function (el) {
+      return elements.indexOf(el) === -1;
+    });
   }
 
   function revealAll() {
-    pending.forEach(function (el, i) {
-      show(el, Math.min(i, 5) * 60);
-    });
-    pending = [];
-  }
-
-  function onScroll() {
-    if (revealInView()) {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+    revealBatch(pending.slice());
+    if (observer) {
+      observer.disconnect();
     }
   }
 
-  revealInView();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-
-  /* 兜底：无论是否滚动过，2 秒后把剩余元素全部显示。
-     滚动很快跳过某一段、或截图工具直接抓整页时，都不会留下空白。 */
-  window.setTimeout(revealAll, 2000);
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(function (entries) {
+      var entering = [];
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        entering.push(entry.target);
+        observer.unobserve(entry.target);
+      });
+      if (entering.length) {
+        revealBatch(entering);
+      }
+    }, {
+      rootMargin: "0px 0px -60px 0px",
+      threshold: 0.01
+    });
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    revealAll();
+  }
 
   window.addEventListener("beforeprint", revealAll);
 })();
