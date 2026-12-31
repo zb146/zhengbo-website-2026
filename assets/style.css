@@ -730,21 +730,31 @@ html {
 
 /* 滚动出现：元素进入视口时淡入并上移。
    初始隐藏状态只在脚本给 html 加上 reveal-ready 后才生效，
-   脚本未加载或被禁用时页面内容保持可见。 */
-.reveal-ready .reveal {
+   脚本未加载或被禁用时页面内容保持可见。
+   用一次性动画而不是常驻 transform，动画结束后卡片的悬停上移仍可生效。 */
+.reveal-ready .reveal:not(.is-visible) {
   opacity: 0;
   transform: translateY(16px);
 }
 
 .reveal-ready .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  transition: opacity .5s ease, transform .5s ease;
+  animation: reveal-in .5s ease var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* 时间线圆点：出现时由小到大弹一下 */
 .reveal-ready .timeline__item.is-visible::before {
-  animation: dot-pop .6s ease both;
+  animation: dot-pop .6s ease var(--reveal-delay, 0ms) both;
 }
 
 @keyframes dot-pop {
@@ -765,9 +775,11 @@ html {
     scroll-behavior: auto;
   }
 
-  .reveal-ready .reveal {
+  .reveal-ready .reveal:not(.is-visible),
+  .reveal-ready .reveal.is-visible {
     opacity: 1;
     transform: none;
+    animation: none;
   }
 
   .site-nav a,
@@ -786,9 +798,10 @@ html {
 
 /* 打印时动效不参与，内容全部可见 */
 @media print {
-  .reveal-ready .reveal {
+  .reveal-ready .reveal:not(.is-visible),
+  .reveal-ready .reveal.is-visible {
     opacity: 1;
     transform: none;
-    transition: none;
+    animation: none;
   }
 }
